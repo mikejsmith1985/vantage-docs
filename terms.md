@@ -5,141 +5,93 @@ layout: default
 
 # Terms of Service
 
-**Effective date:** April 9, 2026
-**Last updated:** April 9, 2026
+**Effective date:** December 9, 2026
+**Last updated:** December 9, 2026
 **App:** Vantage for Jira (Atlassian Forge)
 **Developer:** Mike Smith
 **Contact:** mikejsmith1985@yahoo.com
 
 ---
 
-## 1. Acceptance of Terms
+## 1. Acceptance of terms
 
-By installing, accessing, or using Vantage for Jira ("Vantage", "the app", "we", "us"), you ("User", "you") agree to be bound by these Terms of Service ("Terms"). If you are using Vantage on behalf of an organization, you represent that you have the authority to bind that organization to these Terms.
-
-If you do not agree to these Terms, do not install or use Vantage.
+By installing or using Vantage for Jira ("Vantage", "the app"), you agree to these Terms. If you install Vantage for an organization, you confirm you are allowed to do so on its behalf. If you do not agree, do not install or use Vantage.
 
 ---
 
-## 2. Description of Service
+## 2. What Vantage is
 
-Vantage is an Atlassian Forge application that runs inside Jira Cloud. It provides sprint dashboards, daily standup boards, story pointing sessions, ART and Portfolio views, My Issues management, ServiceNow integration, and AI-assisted insights — all within the Jira interface.
+Vantage is an Atlassian Forge app that runs inside Jira Cloud. It provides:
 
-Vantage is distributed through the Atlassian Marketplace and runs entirely on Atlassian's Forge infrastructure.
+- a mapping of your site's work hierarchy (for example Epic, Feature, Story, Sub-task);
+- versioned Definitions of Ready and Done at site, project, team and board level;
+- readiness checks on issues;
+- a context pack (links, notes, spreadsheet text, images from Jira) for each piece of work;
+- sprint capacity per person;
+- an optional Rovo agent, on sites where Atlassian Rovo is switched on.
 
----
-
-## 3. License
-
-Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to install and use Vantage solely for your internal business operations within Jira Cloud.
-
-You may not:
-
-- Copy, modify, or distribute the source code of Vantage
-- Reverse engineer, decompile, or disassemble any part of the app
-- Use Vantage to build a competing product or service
-- Remove or alter any proprietary notices or labels
+Vantage runs entirely on Atlassian's Forge platform. It is currently shared by private install link and is not listed on the Atlassian Marketplace.
 
 ---
 
-## 4. Atlassian Marketplace and Billing
+## 3. Licence to use
 
-Vantage is sold through the Atlassian Marketplace. Subscription billing, invoicing, refunds, and free tier eligibility (10 users and under) are managed entirely by Atlassian under their [Marketplace Terms of Service](https://www.atlassian.com/legal/marketplace-terms). We do not directly handle payment information.
-
----
-
-## 5. AI Features
-
-Vantage includes optional AI-powered features (sprint insights, issue health scan, daily standup summaries, and planning assistance). These features:
-
-- Are powered by third-party AI model providers (including but not limited to Microsoft Azure AI inference endpoints)
-- Require a valid API token configured in the Vantage Setup screen
-- Send **only the minimum necessary Jira issue data** to the AI provider to generate a response — no credentials, account IDs, or ServiceNow data are ever sent
-- Generate outputs that are **suggestions only** and do not constitute professional advice of any kind
-
-AI-generated content may be inaccurate, incomplete, or inappropriate. You are solely responsible for reviewing and acting on any AI-generated output.
+You may install and use Vantage for your organization's internal work in Jira Cloud. You may not copy, modify, redistribute, reverse engineer, or resell the app.
 
 ---
 
-## 6. ServiceNow Integration
+## 4. Cost
 
-The ServiceNow integration feature requires you to provide ServiceNow instance credentials. By using this feature, you confirm that:
-
-- You have the authority to integrate the ServiceNow instance with Vantage
-- You accept responsibility for ensuring the credentials you provide have appropriate permissions
-- You understand that bi-directional sync will write data to both Jira and ServiceNow on your behalf
+Vantage is currently provided without a licence fee. If that changes, these Terms will be updated before any charge applies.
 
 ---
 
-## 7. Acceptable Use
+## 5. Drafts and Rovo
 
-You agree not to use Vantage to:
+Vantage can build a draft description, acceptance criteria and child issues from a context pack. A draft is a suggestion: it is written to Jira only after a person confirms it, and you are responsible for reviewing it.
 
-- Violate any applicable local, national, or international law or regulation
-- Transmit or facilitate the transmission of malicious code, viruses, or harmful content
-- Interfere with or disrupt the integrity or performance of Jira, ServiceNow, or any connected third-party service
-- Circumvent any security, rate-limiting, or access controls
-
-We reserve the right to suspend access to the app for users who violate this section.
+The Rovo agent is provided by Atlassian. Rovo conversations are governed by Atlassian's own terms, not these Terms. Vantage itself does not call any AI model.
 
 ---
 
-## 8. Disclaimer of Warranties
+## 6. Acceptable use
 
-VANTAGE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
-
-We do not warrant that:
-- The app will be uninterrupted, error-free, or fully secure at all times
-- Any defects will be corrected
-- AI-generated outputs will be accurate or complete
+Do not use Vantage to break any law, to get around Jira's permissions or security controls, or to disrupt Jira or Atlassian's services.
 
 ---
 
-## 9. Limitation of Liability
+## 7. Data and privacy
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL VANTAGE, ITS DEVELOPER, OR ANY AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES — INCLUDING LOSS OF DATA, LOST PROFITS, OR BUSINESS INTERRUPTION — ARISING FROM YOUR USE OF OR INABILITY TO USE THE APP, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-OUR TOTAL AGGREGATE LIABILITY FOR ANY CLAIM RELATING TO VANTAGE SHALL NOT EXCEED THE AMOUNT YOU PAID (IF ANY) FOR THE APP IN THE THREE MONTHS PRECEDING THE CLAIM.
+How Vantage handles data is described in the [Privacy Policy](privacy-policy).
 
 ---
 
-## 10. Indemnification
+## 8. No warranty
 
-You agree to indemnify and hold harmless the developer of Vantage from any claim, liability, damage, or expense (including reasonable legal fees) arising from your use of Vantage, your breach of these Terms, or your violation of any applicable law.
-
----
-
-## 11. Data and Privacy
-
-Your use of Vantage is also governed by our [Privacy Policy](privacy-policy). By using Vantage, you consent to data handling practices described in the Privacy Policy.
+VANTAGE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. We do not promise that the app will be uninterrupted or error-free.
 
 ---
 
-## 12. Changes to the Service
+## 9. Limitation of liability
 
-We reserve the right to modify, suspend, or discontinue Vantage (or any part of it) at any time, with or without notice. We will make reasonable efforts to notify users of material changes via the [Vantage CHANGELOG](https://github.com/mikejsmith1985/vantage/blob/main/CHANGELOG.md) or the Atlassian Marketplace listing.
-
----
-
-## 13. Changes to These Terms
-
-We may update these Terms from time to time. The updated version will be posted at this URL with a revised "Last updated" date. Continued use of Vantage after the updated Terms take effect constitutes acceptance.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE DEVELOPER OF VANTAGE IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING LOSS OF DATA, PROFITS OR BUSINESS, ARISING FROM USE OF OR INABILITY TO USE THE APP. TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO THE AMOUNT YOU PAID FOR THE APP IN THE THREE MONTHS BEFORE THE CLAIM.
 
 ---
 
-## 14. Governing Law
+## 10. Changes and ending use
 
-These Terms are governed by the laws of the State of Texas, United States, without regard to its conflict-of-law provisions. Any disputes shall be resolved in the courts of competent jurisdiction in Texas.
+The app may be updated, changed or withdrawn. An update that needs a new Jira permission must be approved by your site admin before it takes effect. You may stop using Vantage at any time by uninstalling it.
+
+These Terms may be updated. The new version will be posted at this address with a new "Last updated" date.
 
 ---
 
-## 15. Contact
+## 11. Governing law
 
-For questions about these Terms:
+These Terms are governed by the laws of the State of Texas, United States, without regard to conflict-of-law rules.
+
+---
+
+## 12. Contact
 
 **Email:** mikejsmith1985@yahoo.com
-**GitHub:** [github.com/mikejsmith1985/vantage](https://github.com/mikejsmith1985/vantage)
-
----
-
-*These Terms of Service were last updated on April 9, 2026.*

@@ -5,64 +5,53 @@ layout: default
 
 # Vantage for Jira
 
-**The all-in-one Agile program management panel — built directly into Jira Cloud.**
+**Shared Definitions of Ready and Done, readiness checks, context packs and sprint capacity — inside Jira Cloud.**
 
-Vantage turns your Jira project page into a full command center for teams running Scrum, SAFe, or any Agile framework. No context-switching. No separate tools. Everything you need is one click away inside Jira.
+Vantage helps teams agree what "ready" and "done" mean, see at a glance whether a piece of work meets that agreement, keep the background for each piece of work in one place, and plan sprints against each person's capacity.
 
-[Install on Atlassian Marketplace](#){: .btn} &nbsp; [Setup Guide](setup-guide){: .btn .btn-secondary}
-
----
-
-## What Vantage Does
-
-### 🏃 Sprint Dashboard
-Real-time sprint health at a glance — velocity, completion percentage, blockers, defect rate, and carryover items. Designed for Scrum Masters and Product Owners who need the full picture in under 30 seconds.
-
-### 📋 Daily Standup Board (DSU)
-A structured daily standup view organized by person or by workflow status. Click any issue row to update status, priority, assignee, or labels inline — no need to open the Jira issue. Click the issue key to jump to the full detail view.
-
-### 🚂 ART View *(SAFe)*
-Multi-team Program Board showing Feature progress across all Agile Release Train teams in the current sprint. Configurable issue hierarchy (Feature → Story, Epic → Story, or any custom mapping), flexible linkage strategies, optional Program Increment overlay, and cross-team blocker tracking. Built for RTEs.
-
-### 📊 Portfolio View *(Executive)*
-Roll up multiple ARTs into a single Director-level view. ART Health Cards with composite 0–100 health scores, Initiative progress bars with per-ART breakdowns, and aggregated portfolio metrics. Built for Directors and Senior Leadership.
-
-### 📌 My Issues
-All your assigned Jira issues *and* your ServiceNow incidents in one unified list. Add comments, update status, log time, adjust story points, and change priority — all from the same screen. Source tabs let you filter by Jira, ServiceNow, or view all.
-
-### 🎯 Story Pointing
-Guided pointing sessions with full issue detail (description, acceptance criteria, comments). Supports Sprint, Release, Backlog, or Custom JQL as the issue source. Configurable scale (Fibonacci, Modified Fibonacci, T-Shirt, or Custom). Configurable story points field and type.
-
-### 🔗 ServiceNow Hub
-Live view of your ServiceNow incidents and problem records, with direct Jira issue linking. Status and priority updates made directly from the hub. Bi-directional sync: when a linked Jira issue transitions, the ServiceNow record updates automatically.
-
-### ⚙️ Workflow Mapping
-Map your Jira workflow statuses to ServiceNow states at the issue-type level — without writing a single line of code. Granular per-status mapping, not just broad category buckets.
+[Setup Guide](setup-guide){: .btn} &nbsp; [Privacy Policy](privacy-policy){: .btn .btn-secondary}
 
 ---
 
-## Pricing
+## What Vantage does
 
-Vantage is listed as **Paid via Atlassian**.
+### Your hierarchy, your words
+Vantage reads your site's work types and levels (for example Epic, Feature, Story, Sub-task) and uses your names for them everywhere. A Jira admin confirms the mapping once.
 
-- **Free** for Jira instances with 10 or fewer users (automatically applied by Atlassian)
-- **Paid** plans for larger teams — see the [Atlassian Marketplace listing](#) for current pricing
+### Definitions of Ready and Done
+Publish a Definition of Ready and a Definition of Done for the whole site, a project, a team or a board. Each publish keeps a version, and the previous 25 versions are kept.
 
-Atlassian's 100% revenue share program means your purchase directly supports continued development of Vantage.
+### Readiness panel
+On each issue, a panel checks the work against the agreement that applies to it and shows what is met and what is missing. Items that need a person's judgement can be ticked by hand.
+
+### Context pack
+On the levels you choose, keep links, pasted notes, text read from attached CSV and Excel files, and images from the issue's attachments, all in one panel.
+
+### Draft requirements
+Build a draft description, acceptance criteria and child issues from the context pack. Nothing is written to Jira until a person confirms the draft.
+
+### Sprint capacity
+Give each person a standard capacity, override it for one sprint when needed, and see each person's load from the issues assigned to them, in story points, hours or issue count.
+
+### Rovo agent (optional)
+On sites where Atlassian Rovo is switched on, the Vantage agent can read a context pack and agreements, check readiness, and preview or apply a draft after you confirm.
 
 ---
 
-## Security
+## Security and data
 
-- All ServiceNow credentials (username, password) are stored using **Forge Secret Storage** — encrypted at rest, never visible to Atlassian employees or any third party
-- All external API calls (to ServiceNow) are made exclusively from **Forge serverless backend functions** — your credentials are never sent through the browser
-- Vantage is hosted entirely on **Atlassian Forge infrastructure** — no external servers to manage or trust
-- Only the minimum Jira scopes required are requested (read/write issues, read boards/sprints)
+- Runs only on Atlassian Forge. No outside servers, and no data is sent outside Atlassian.
+- Every Jira read and write is made as the signed-in person, with their own Jira permissions.
+- Writes to Jira happen only after a person confirms.
+- Images are not copied; they are shown from the Jira attachment.
+- Four permissions requested: `read:jira-work`, `write:jira-work`, `storage:app`, `report:personal-data`.
+
+Full details: [Privacy Policy](privacy-policy).
 
 ---
 
 ## Requirements
 
-- **Jira Cloud** (any plan — Free, Standard, Premium, or Enterprise)
-- For ServiceNow Hub features: a reachable ServiceNow PDI or production instance
-- No additional servers, databases, or infrastructure required
+- Jira Cloud, Standard or Premium. On Premium, levels above Epic are supported.
+- Atlassian Rovo is optional. Everything except the agent works without it.
+- No extra servers, databases or infrastructure.

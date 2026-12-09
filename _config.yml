@@ -3,9 +3,8 @@
 
 title: Vantage for Jira
 description: >
-  The all-in-one Agile program management panel for Jira Cloud.
-  Sprint dashboards, DSU boards, ART views, ServiceNow integration, and more —
-  all inside the Jira interface you already use every day.
+  Shared Definitions of Ready and Done, readiness checks, context packs
+  and sprint capacity, inside Jira Cloud.
 
 theme: jekyll-theme-cayman
 
