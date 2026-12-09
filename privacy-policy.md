@@ -5,149 +5,125 @@ layout: default
 
 # Privacy Policy
 
-**Effective date:** April 8, 2026  
-**Last updated:** April 8, 2026  
-**App:** Vantage for Jira (Atlassian Forge)  
-**Developer:** Mike Smith  
+**Effective date:** December 9, 2026
+**Last updated:** December 9, 2026
+**App:** Vantage for Jira (Atlassian Forge)
+**Developer:** Mike Smith
 **Contact:** mikejsmith1985@yahoo.com
 
 ---
 
 ## 1. Overview
 
-Vantage for Jira ("Vantage", "the app", "we") is an Atlassian Forge application that runs on Atlassian's infrastructure. This Privacy Policy explains what data Vantage accesses, how it is used, where it is stored, and your rights regarding that data.
+Vantage for Jira ("Vantage", "the app") is an Atlassian Forge app. It adds shared Definitions of Ready and Done, readiness checks on issues, a context pack for each piece of work, sprint capacity per person, and an optional Rovo agent.
 
-By installing and using Vantage, you agree to this Privacy Policy.
-
----
-
-## 2. Data We Access
-
-### 2.1 Jira Data
-Vantage accesses Jira data through the Atlassian Forge platform's secure API bridge. This includes:
-
-- **Issue data** — issue keys, summaries, descriptions, statuses, priorities, assignees, labels, story points, comments, and worklogs — for display in Sprint Dashboard, DSU Board, My Issues, Story Pointing, ART View, and Portfolio View
-- **Board and sprint data** — board names, sprint names, sprint dates, and sprint membership — for Sprint Dashboard and ART Board views
-- **Project data** — project names and keys — for Settings configuration
-- **User identity** — the authenticated user's Jira account ID and display name — for My Issues filtering and standup board grouping
-- **Workflow data** — issue status names and categories — for Workflow Mapping configuration
-
-Vantage **writes** the following Jira data on behalf of the authenticated user:
-- Comments posted via the My Issues or DSU Board action panels
-- Work log entries posted via the My Issues Log Time feature
-- Issue field updates (status transitions, priority, assignee, labels, story points) made via My Issues or DSU Board inline edit
-
-All Jira data access uses Atlassian's `asUser()` API — actions are performed as the authenticated Jira user, not as an app service account.
-
-### 2.2 ServiceNow Data
-If you configure the ServiceNow integration, Vantage accesses:
-
-- **Incidents and Problem Records** — number, short description, description, state, priority, assignee, and Jira link field — for display in the ServiceNow Hub and My Issues tabs
-- **Work notes** — written on your behalf when you use the "Add Comment" action in the ServiceNow Hub or My Issues
-
-Vantage **writes** the following ServiceNow data:
-- The Jira issue key field (`u_jira_issue_key`) on incident records when you use the "Link to Jira" feature
-- Work notes appended when you submit a comment via My Issues or SNow Hub
-- State and priority field updates made via My Issues or SNow Hub inline actions
+Vantage runs only on Atlassian's Forge platform. It has no servers of its own, no remote backend, and it does not send data to any host outside Atlassian. This policy explains what Vantage reads, what it stores, where, and for how long.
 
 ---
 
-## 3. How We Store Data
+## 2. Jira data Vantage reads
 
-### 3.1 Configuration Data (Forge Storage)
-The following configuration data is stored using **Forge Storage** (Atlassian-managed, encrypted in transit, stored within Atlassian's infrastructure):
+Every Jira request Vantage makes is made **as the person using it** (Forge `asUser()`). Jira applies that person's own permissions, so Vantage can never show or change more than the person could in Jira itself.
 
-- Vantage settings (active board ID, project key, persona, sprint cadence, timezone preferences)
-- Story pointing configuration (field names and IDs, scale choice)
-- ART and Portfolio configurations (team names, board IDs, issue type mappings)
-- Workflow mapping rules
-- User preferences (persona selection, recently visited views)
+Vantage reads:
 
-### 3.2 ServiceNow Credentials (Forge Secret Storage)
-ServiceNow credentials (instance URL, username, and password) are stored exclusively using **Forge Secret Storage** — a separate, encrypted storage tier provided by Atlassian. Secret values:
+- projects, work types and the work type hierarchy, and fields — to map the site's levels (for example Epic, Feature, Story, Sub-task);
+- the person's own Jira permissions — to decide whether they may change Vantage settings;
+- issues and their child issues — to check readiness and to show context;
+- issue attachments — to read text from CSV and Excel files a person adds to a context pack, and to show an image when someone presses **Show image**;
+- sprints and assignees, found through ordinary issue search — for the Capacity tab.
 
-- Are **encrypted at rest** using Atlassian's key management infrastructure
-- Are **never readable** by Atlassian employees, the app developer, or any third party
-- Are transmitted **only over HTTPS** from Forge backend functions to your ServiceNow instance
-- Are **never sent to the browser** — all ServiceNow API calls originate from Forge serverless backend functions
+## 3. Jira data Vantage writes
 
-### 3.3 Data We Do Not Store
-Vantage does **not** store or retain:
-- Issue content (summaries, descriptions, comments) beyond the current request lifecycle
-- Sprint or board data beyond the current request lifecycle
-- Any user-identifying information beyond the Jira account ID needed to filter "My Issues"
-- Any data in external databases, cloud services, or servers outside Atlassian Forge infrastructure
+Vantage writes to Jira **only after a person ticks a confirmation**:
+
+- it updates an issue's description and, where the site has one, its acceptance criteria field;
+- it creates child issues from a confirmed draft (at most 15 at a time), labelled `vantage-draft`.
+
+Vantage does not delete issues, change workflow status, or add comments.
 
 ---
 
-## 4. Data Sharing
+## 4. What Vantage stores
 
-Vantage does **not** sell, rent, or share your data with any third parties.
+Vantage's own data is kept in **Forge app storage**, which Atlassian hosts and keeps separate for each installation. Jira content stays in Jira.
 
-The only external data flows are:
-- **Atlassian Jira API** — to read and write Jira data on behalf of the authenticated user (via Forge's secure API bridge)
-- **Your ServiceNow instance** — to read and write ServiceNow records using the credentials you provide (via HTTPS from Forge backend functions)
-- **GitHub API** — if/when GitHub Dev Workspace features are enabled, to read pull request and deployment data (read-only)
+| Data | Where | How long |
+| --- | --- | --- |
+| Hierarchy mapping, chosen words, discovery snapshot | Forge app storage | Until an admin changes it, or the app is uninstalled |
+| Agreements (Definitions of Ready and Done), plus the previous 25 versions | Forge app storage | Until changed or uninstalled. Older versions are removed as new ones are published |
+| Vantage teams (name and project keys) | Forge app storage | Until an admin deletes the team, or the app is uninstalled |
+| Context packs: link URLs, pasted notes, text read from attached CSV and Excel files (up to 20,000 characters), image descriptions | Forge app storage | Until a person removes the item, or the app is uninstalled |
+| Images | Not copied. They stay attached to the Jira issue and are loaded from Jira, as the viewer, when someone presses Show image | Jira's own retention |
+| Manual readiness ticks and capacity numbers | Forge app storage | Until changed or uninstalled |
+| Descriptions and child issues written after confirmation | Jira | Jira's own retention |
 
-All external API calls are made from **Forge backend functions only** — never from the user's browser.
+Small image copies saved by versions of Vantage before December 2026 remain in app storage until their context item is removed or the app is uninstalled.
 
----
-
-## 5. Data Retention
-
-- **Configuration data** is retained in Forge Storage until you either change it or uninstall the app
-- **ServiceNow credentials** are retained in Forge Secret Storage until you clear them in Settings or uninstall the app
-- **All app data** (configuration and secrets) is **permanently deleted** when you uninstall Vantage from your Jira site — Atlassian enforces this as part of the Forge platform's lifecycle management
-
----
-
-## 6. Data Security
-
-Vantage is built on Atlassian Forge, which provides:
-
-- **Encryption in transit** — all communication between the app, Jira APIs, and ServiceNow uses HTTPS/TLS
-- **Encryption at rest** — Forge Storage and Forge Secret Storage are encrypted at rest by Atlassian
-- **Isolation** — each Forge app installation has isolated storage; data from one Jira site cannot access another site's data
-- **No egress from the browser** — all ServiceNow and GitHub API calls are made from Forge backend functions; credentials are never exposed to the browser runtime
-- **Least-privilege API scopes** — Vantage requests only the minimum Jira permission scopes needed (read/write issues, read boards and sprints, read projects)
+Vantage stores no passwords, API tokens or other credentials.
 
 ---
 
-## 7. Your Rights
+## 5. Personal data
 
-As a user or administrator of Vantage, you have the right to:
+Vantage stores:
 
-- **Access** — request a summary of what configuration data is stored for your installation
-- **Rectification** — update or correct your configuration data at any time via the Settings tab
-- **Erasure** — uninstalling Vantage permanently deletes all associated data from Forge Storage and Secret Storage
-- **Portability** — your configuration data is stored in a structured format; contact us to request an export
+- the Atlassian account ID of whoever saved the hierarchy, published an agreement, ticked a readiness check, added a context item, or saved capacity;
+- each person's capacity numbers, keyed by account ID;
+- the display name of each person on a capacity table, so that a person with no work in a sprint still has a name.
 
-To exercise these rights, contact us at: **mikejsmith1985@yahoo.com**
+Vantage never stores email addresses and does not ask Jira for permission to read user profiles.
 
----
-
-## 8. Children's Privacy
-
-Vantage is a professional B2B application designed for use in enterprise Jira environments. It is not directed at or intended for use by individuals under the age of 16. We do not knowingly collect personal data from minors.
+**Weekly privacy check.** As Atlassian's [user privacy guidelines](https://developer.atlassian.com/platform/forge/user-privacy-guidelines/) require, once a week Vantage sends the account IDs it has stored to Atlassian's personal-data reporting service. When Atlassian says an account is closed, Vantage replaces that account ID with an erased marker and removes the person's capacity numbers and stored name. When Atlassian says an account has changed, Vantage forgets the stored display name. The check records and logs counts only, never account IDs.
 
 ---
 
-## 9. Changes to This Policy
+## 6. Sharing
 
-We may update this Privacy Policy to reflect changes in Vantage's functionality or applicable law. When we do:
-- The "Last updated" date at the top of this page will change
-- Significant changes will be noted in the [Vantage CHANGELOG](https://github.com/mikejsmith1985/Vantage/blob/main/CHANGELOG.md)
+Vantage does not sell, rent or share data with anyone. It makes no calls to hosts outside Atlassian. There is no analytics or tracking code.
 
-Continued use of Vantage after a policy update constitutes acceptance of the revised policy.
+**Rovo.** If Atlassian Rovo is switched on for your site, Vantage's Rovo agent can read a context pack, agreements and readiness results for an issue the person can see, and preview or apply a draft after the person confirms. Conversations with Rovo are handled by Atlassian under Atlassian's own terms. Vantage itself does not call any AI model, and it never passes image contents to Rovo, only text and image descriptions.
 
 ---
 
-## 10. Contact
+## 7. Security
 
-For privacy questions, data requests, or concerns:
+- **Acts as the user.** Every Jira read and write uses the signed-in person's own permissions.
+- **Permission checks.** Changing the hierarchy, teams or the site agreement needs Jira's Administer permission. Project and board agreements need project admin. Context packs, readiness ticks and capacity numbers need permission to edit issues in that project. These are checked on Atlassian's servers on every request.
+- **Confirmed writes only.** Writing a draft to Jira is refused unless the person has confirmed it.
+- **No outside access.** Links saved in a context pack must start with `http` or `https`.
+- **Platform protections.** Storage, encryption and isolation between installations are provided by Atlassian Forge.
 
-**Email:** mikejsmith1985@yahoo.com  
-**GitHub:** [github.com/mikejsmith1985/Vantage](https://github.com/mikejsmith1985/Vantage)  
-**Marketplace listing:** [Atlassian Marketplace — Vantage](#)
+---
 
-Response time: within 5 business days for privacy-related enquiries.
+## 8. Uninstalling
+
+When Vantage is uninstalled, Atlassian handles its stored data under the Forge [hosted storage data lifecycle](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/): the installation's app storage is soft-deleted and then removed after Atlassian's retention period. Vantage does not keep a copy anywhere else. Anything Vantage wrote into Jira (descriptions and child issues) stays in Jira, like any other edit.
+
+---
+
+## 9. Your choices and requests
+
+- Admins can change or remove settings, agreements and teams in Vantage at any time.
+- Anyone who can edit an issue can remove items from its context pack and clear readiness ticks.
+- Uninstalling Vantage removes its app storage as described above.
+
+For any other request about data Vantage holds, contact **mikejsmith1985@yahoo.com**.
+
+---
+
+## 10. Children
+
+Vantage is a business tool for Jira Cloud sites. It is not intended for children under 16.
+
+---
+
+## 11. Changes to this policy
+
+If Vantage's data handling changes, this page will be updated and the "Last updated" date above will change.
+
+---
+
+## 12. Contact
+
+**Email:** mikejsmith1985@yahoo.com
