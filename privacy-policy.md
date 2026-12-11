@@ -6,7 +6,7 @@ layout: default
 # Privacy Policy
 
 **Effective date:** December 9, 2026
-**Last updated:** December 9, 2026
+**Last updated:** December 11, 2026
 **App:** Vantage for Jira (Atlassian Forge)
 **Developer:** Mike Smith
 **Contact:** mikejsmith1985@yahoo.com
@@ -31,13 +31,14 @@ Vantage reads:
 - the person's own Jira permissions — to decide whether they may change Vantage settings;
 - issues and their child issues — to check readiness and to show context;
 - issue attachments — to read text from CSV and Excel files a person adds to a context pack, and to show an image when someone presses **Show image**;
-- sprints and assignees, found through ordinary issue search — for the Capacity tab.
+- sprints and assignees, found through ordinary issue search — for the Capacity tab;
+- the app's licence status, which Atlassian's Forge platform passes to the app with each request.
 
 ## 3. Jira data Vantage writes
 
 Vantage writes to Jira **only after a person ticks a confirmation**:
 
-- it updates an issue's description and, where the site has one, its acceptance criteria field;
+- it updates an issue's description and acceptance criteria. Criteria go in the site's acceptance criteria field when it has one; otherwise, or if Jira refuses that field, they go in the description under an "Acceptance criteria" heading;
 - it creates child issues from a confirmed draft (at most 15 at a time), labelled `vantage-draft`.
 
 Vantage does not delete issues, change workflow status, or add comments.
@@ -53,7 +54,7 @@ Vantage's own data is kept in **Forge app storage**, which Atlassian hosts and k
 | Hierarchy mapping, chosen words, discovery snapshot | Forge app storage | Until an admin changes it, or the app is uninstalled |
 | Agreements (Definitions of Ready and Done), plus the previous 25 versions | Forge app storage | Until changed or uninstalled. Older versions are removed as new ones are published |
 | Vantage teams (name and project keys) | Forge app storage | Until an admin deletes the team, or the app is uninstalled |
-| Context packs: link URLs, pasted notes, text read from attached CSV and Excel files (up to 20,000 characters), image descriptions | Forge app storage | Until a person removes the item, or the app is uninstalled |
+| Context packs (up to 40 items each): link URLs, pasted notes, text read from attached CSV and Excel files (up to 20,000 characters per file), image descriptions | Forge app storage | Until a person removes the item, or the app is uninstalled |
 | Images | Not copied. They stay attached to the Jira issue and are loaded from Jira, as the viewer, when someone presses Show image | Jira's own retention |
 | Manual readiness ticks and capacity numbers | Forge app storage | Until changed or uninstalled |
 | Descriptions and child issues written after confirmation | Jira | Jira's own retention |

@@ -6,7 +6,7 @@ layout: default
 # Terms of Service
 
 **Effective date:** December 9, 2026
-**Last updated:** December 9, 2026
+**Last updated:** December 11, 2026
 **App:** Vantage for Jira (Atlassian Forge)
 **Developer:** Mike Smith
 **Contact:** mikejsmith1985@yahoo.com
