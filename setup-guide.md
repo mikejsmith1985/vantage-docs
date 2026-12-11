@@ -5,126 +5,70 @@ layout: default
 
 # Setup Guide
 
-This guide walks you through installing Vantage and connecting your first Jira project and (optionally) ServiceNow instance.
-
-**Estimated time:** 5–10 minutes for basic setup. ServiceNow integration adds ~5 minutes.
+This guide covers installing Vantage, the one-time setup by a Jira admin, and where to find each part of the app.
 
 ---
 
-## Step 1: Install Vantage
+## Step 1: Install
 
-1. Go to the [Vantage listing on the Atlassian Marketplace](#)
-2. Click **Get it now** and follow Atlassian's standard app installation flow
-3. Select your Jira Cloud site when prompted
-4. Accept the requested permissions (read/write Jira issues, read boards and sprints)
+Vantage is currently shared by private install link. It is not yet on the Atlassian Marketplace.
 
-Once installed, Vantage appears as a **Project Page** inside any Jira project.
+1. If your organization blocks apps that are not on the Marketplace, a Jira or organization admin allows Vantage under the organization's app policies.
+2. A site admin opens the install link supplied by the app owner and chooses the Jira site.
+3. The admin approves the four permissions: `read:jira-work`, `write:jira-work`, `storage:app` and `report:personal-data`.
 
----
-
-## Step 2: Open Vantage
-
-1. Navigate to any Jira project
-2. In the left sidebar, scroll down to **Project pages**
-3. Click **Vantage** — the app loads inside the Jira interface
-
-On first launch, Vantage detects that no board is configured and automatically opens the **Settings** tab.
+If you have a sandbox site, install there first.
 
 ---
 
-## Step 3: Configure Your First Board
+## Step 2: Map your hierarchy (Jira admin)
 
-In the **Settings** tab:
+1. Go to **Jira settings → Apps → Vantage**. The page has four tabs: **Hierarchy**, **Words and context**, **Teams** and **Site agreement**.
+2. On the **Hierarchy** tab, choose where to discover from (the whole site, or one project) and press **Discover hierarchy**. Vantage reads your work types and their levels.
+3. Under **What each Jira level means to Vantage**, pick a Vantage level for each Jira level (or ignore it), then press **Save mapping**.
+4. On the **Words and context** tab, type the words your site uses (for example Feature or Initiative), choose which levels get a context pack, and save.
 
-1. **Select your Jira project** from the project dropdown
-2. **Select your board** — Vantage lists all boards associated with the selected project
-3. **Choose your persona** — this determines which views appear prominently:
-   - *Developer* — Sprint Dashboard + My Issues
-   - *Scrum Master* — DSU Board + Sprint Dashboard
-   - *Product Owner* — Sprint Dashboard + Story Pointing
-   - *Release Train Engineer (RTE)* — ART View + Sprint Dashboard
-4. Click **Save Settings**
+Team-managed projects keep their own hierarchy, so discover such a project before relying on the site list.
 
-Vantage reloads and the Sprint Dashboard populates with your active sprint data.
+Vantage uses these words everywhere, so your teams see Epic, Feature, Story and Sub-task (or whatever your site calls them).
 
 ---
 
-## Step 4: Configure Story Pointing *(optional)*
+## Step 3: Publish a site agreement (Jira admin)
 
-In Settings → **Story Pointing**:
+On the admin page's **Site agreement** tab, press **Start from a suggestion** if you want a starting set, edit the Ready and Done checklists (each has its own tab), then press **Publish version**. Publishing keeps the previous version, and issue panels read the latest one.
 
-1. **Story Points Field** — pick the field your team uses for estimates (usually "Story Points" or "Story point estimate")
-2. **Pointing Scale** — choose Fibonacci, Modified Fibonacci, T-Shirt Sizes, or Custom
-3. **Acceptance Criteria Field** — if your team writes AC in a custom Jira field, pick it here so it shows on the pointing card
+The site agreement is used wherever a project, board or team has not published its own.
 
 ---
 
-## Step 5: Connect ServiceNow *(optional)*
+## Step 4: Optional project, team and board agreements
 
-In the **ServiceNow Hub** tab:
+- **Teams:** a Jira admin can create Vantage teams and link them to projects.
+- **Project and board agreements:** a project admin opens the project, then the **Vantage** project page, **Agreements** tab.
 
-1. Enter your **ServiceNow Instance URL** (e.g., `https://dev12345.service-now.com`)
-2. Enter your **ServiceNow Username** and **Password**
-
-   > **Security note:** These credentials are stored using Forge Secret Storage — they are encrypted at rest and never leave Atlassian's infrastructure unencrypted.
-
-3. Click **Save Credentials** — Vantage tests the connection immediately
-4. If the connection succeeds, the Incidents and Problem Records tables populate
-
-### Linking SNow Issues to Jira
-
-In the ServiceNow Hub, each incident row has a **🔗 Link to Jira** button. Click it and enter the Jira issue key (e.g., `PROJ-123`). Once linked:
-- The Jira key appears as a clickable link
-- When the linked Jira issue transitions status, Vantage automatically updates the ServiceNow record via the **Workflow Mapping** rules
+The most specific agreement wins: team, then board, then project, then site.
 
 ---
 
-## Step 6: Configure the ART View *(SAFe teams)*
+## Step 5: Sprint capacity
 
-In the **ART View** tab, click **Set Up Your ART**:
+On the project's **Vantage** page, open the **Capacity** tab.
 
-1. **Name your ART** — e.g., "Phoenix ART"
-2. **Add teams** — select the Jira boards for each team in your ART
-3. **Choose issue types** — pick which Jira issue type represents ART-level work (Feature, Epic, etc.) and which represents team-level work (Story, Task, etc.)
-4. **Choose linkage strategy** — how team stories connect back to features:
-   - *Parent field* — standard Jira parent/child relationship
-   - *Epic Link* — via the Epic Link custom field
-   - *Label* — stories tagged with the feature key as a label
-   - *Custom Field* — any other Jira field
-   - *Custom JQL* — advanced template query
-5. **Save** — the Program Board populates automatically
+- A project admin chooses the unit: story points, hours, or number of issues.
+- Anyone who can edit issues in the project can set each person's standard capacity and override it for one sprint.
 
 ---
 
-## Step 7: Configure the Portfolio View *(multi-ART)*
+## Using Vantage on an issue
 
-In the **Portfolio** tab, click **Set Up Your Portfolio**:
+Open any issue and look for two panels:
 
-1. **Name your portfolio**
-2. **Add ARTs** — select from your configured ARTs
-3. **Choose portfolio-level issue type** — Initiative, Epic, Theme, etc.
-4. **Save** — the ART Health Cards and Initiative Tracker populate
+- **Vantage readiness** — a summary, then a tab each for the Definition of Ready and the Definition of Done. Each check has a coloured edge: green when met, red when missing, yellow when it needs a person's judgement. Those can be ticked with **Mark met**.
+- **Vantage context** — three tabs: **In the pack** (links, notes, spreadsheet text and images for this piece of work), **Add**, and **Draft requirements**. A draft is written to Jira only after you tick the confirmation and press **Write this draft into Jira**.
 
 ---
 
-## Troubleshooting
+## Removing Vantage
 
-### "Board not configured" message
-Go to **Settings** and select a board before using Sprint Dashboard or DSU Board.
-
-### ServiceNow connection fails
-- Verify the URL includes `https://` and has no trailing slash
-- Confirm the username/password are for a ServiceNow user with Table API read access
-- Check that your Forge app has egress permission for `*.service-now.com` (included by default)
-
-### Story points show as "—" everywhere
-The story points field is not configured. Go to **Settings → Story Pointing** and select your team's points field.
-
-### ART Board shows no features
-Check that your **Feature Project Keys** in the ART configuration match the Jira project(s) where features are stored.
-
----
-
-## Getting Help
-
-See the [Support page](support) for contact options and response time commitments.
+Uninstall from Jira's app management like any other app. See the [Privacy Policy](privacy-policy) for what happens to stored data.
